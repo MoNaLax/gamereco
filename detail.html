@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>GameReco | Detail</title>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner container">
+      <a class="logo" href="index.html">GameReco</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a class="active" href="games.html">All Games</a>
+      </nav>
+      <a class="nav-cta" href="games.html">Explore</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="back-link" href="games.html">← กลับไปหน้า All Games</a>
+
+    <section class="detail" id="detailBox">
+      <!-- JS จะ render ลงตรงนี้ -->
+    </section>
+
+    <section id="relatedSection" style="margin-top: 40px; display: none;">
+      <h2 style="margin-bottom: 20px;">เกมแนวเดียวกัน</h2>
+      <div id="relatedGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>GameReco © 2026 | โปรเจกต์วิชา Web Programming</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+<script>
+  function starFrom5(score) {
+    const s = Math.round(score);
+    return "⭐".repeat(s) + "☆".repeat(5 - s);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const id = Number(params.get("id"));
+
+  const game = games.find(g => g.id === id);
+  const box = document.getElementById("detailBox");
+
+  if (!game) {
+    box.innerHTML = `
+      <div class="detail-card">
+        <h1>ไม่พบเกมนี้</h1>
+        <a class="btn" href="games.html">กลับไปหน้า All Games</a>
+      </div>
+    `;
+  } else {
+    document.title = `GameReco | ${game.title}`;
+
+    box.innerHTML = `
+      <div class="detail-grid">
+        <div class="detail-cover">
+          <img src="${game.image}" alt="${game.title}">
+        </div>
+
+        <div class="detail-card">
+          <h1>${game.title}</h1>
+          <p class="meta">${game.genre} • ${game.platform}</p>
+          <p class="rating">${starFrom5(game.rating)} ${game.rating} / 5</p>
+          <p class="detail-desc">${game.desc || "ยังไม่มีคำอธิบาย"}</p>
+          <div>ช่องทางการโหลด</div>
+          <div class="store-buttons" id="storeButtons"></div>
+
+          <div class="detail-actions">
+            <a class="btn" href="games.html">ดูเกมทั้งหมด</a>
+            <a class="btn ghost" href="index.html">กลับหน้า Home</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // ===== STORE BUTTONS =====
+    const store = document.getElementById("storeButtons");
+
+    const stores = [
+      { key: 'steam', img: 'images/steam.png', class: 'steam' },
+      { key: 'epic', img: 'images/Epic.png', class: 'epic' },
+      { key: 'riot', img: 'images/riot.png', class: 'riot' },
+      { key: 'garena', img: 'images/garena.png', class: 'garena' },
+      { key: 'ea', img: 'images/ea.png', class: 'ea' },
+      { key: 'xbox', img: 'images/xbox.png', class: 'xbox' },
+      { key: 'minecraft', img: 'images/minecraft.png', class: 'minecraft' },
+      { key: 'rockstar', img: 'images/rockstar.png', class: 'rockstar' },
+      { key: 'playstore', img: 'images/playstore.png', class: 'playstore' },
+      { key: 'applestore', img: 'images/applestore.png', class: 'applestore' }
+    ];
+
+    let hasStore = false;
+    stores.forEach(s => {
+      if (game[s.key]) {
+        hasStore = true;
+        store.innerHTML += `
+          <a class="btn ${s.class}" href="${game[s.key]}" target="_blank" rel="noopener">
+            <img src="${s.img}" class="icon">
+          </a>
+        `;
+      }
+    });
+
+    if (!hasStore) {
+      store.style.display = "none";
+    }
+
+    // ===== RELATED GAMES (แนะนำเกมแนวเดียวกัน) =====
+    // หาเกมที่มี genre เดียวกัน แต่ไม่ใช่เกมปัจจุบัน (id ไม่ตรงกัน) เอามาแค่ 3 เกม
+    const related = games.filter(g => g.genre === game.genre && g.id !== game.id).slice(0, 3);
+    
+    if (related.length > 0) {
+      document.getElementById("relatedSection").style.display = "block";
+      const relatedGrid = document.getElementById("relatedGrid");
+      
+      relatedGrid.innerHTML = related.map(g => `
+        <a class="card" href="detail.html?id=${g.id}">
+          <img src="${g.image}" alt="${g.title}">
+          <div class="card-body">
+            <h3>${g.title}</h3>
+            <p class="meta">${g.genre} • ${g.platform}</p>
+            <p class="rating">${starFrom5(g.rating)} ${g.rating}</p>
+          </div>
+        </a>
+      `).join("");
+    }
+  }
+</script>
+
+</body>
+</html>

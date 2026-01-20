@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>All Games</title>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner container">
+      <a class="logo" href="index.html">GameReco</a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a class="active" href="games.html">All Games</a>
+      </nav>
+
+      <a class="nav-cta" href="games.html">Explore</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>All Games</h1>
+
+    <!-- toolbar: search + dropdown อยู่บรรทัดเดียวกัน -->
+    <div class="toolbar">
+      <input id="searchInput" placeholder="ค้นหาเกม..." />
+
+      <div class="dropdown">
+        <button class="dropdown-btn" id="dropdownBtn">
+          All <span>▾</span>
+        </button>
+
+        <div class="dropdown-menu" id="dropdownMenu">
+          <div data-value="ALL">All</div>
+          <div data-value="FPS">FPS</div>
+          <div data-value="RPG">RPG</div>
+          <div data-value="MOBA">MOBA</div>
+          <div data-value="SIM">SIM</div>
+          <div data-value="Survival">Survival</div>
+          <div data-value="Action">Action</div>
+          <div data-value="Sandbox">Sandbox</div>
+          <div data-value="Sports">Sports</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ต้องมีแค่อันเดียว -->
+    <div id="gamesGrid" class="grid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>GameReco © 2026 | โปรเจกต์วิชา Web Programming</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

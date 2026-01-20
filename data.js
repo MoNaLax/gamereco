@@ -1,0 +1,215 @@
+const games = [
+  {
+    id: 1,
+    title: "PUBG: BATTLEGROUNDS",
+    genre: "FPS",
+    platform: "PC",
+    rating: 4.7,
+    image: "images/pubg.jpg",
+    desc: "เกม Battle Royale ยิงเอาตัวรอดบนแผนที่ขนาดใหญ่",
+    steam: "https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/?l=thai"
+  },
+  {
+    id: 2,
+    title: "Valorant",
+    genre: "FPS",
+    platform: "PC",
+    rating: 4.8,
+    image: "images/valorant.jpg",
+    desc: "FPS 5v5 เน้นสกิลตัวละครและการเล่นเป็นทีม",
+    riot: "https://playvalorant.com/"
+  },
+  {
+    id: 3,
+    title: "Counter-Strike 2",
+    genre: "FPS",
+    platform: "PC",
+    rating: 4.9,
+    image: "images/cs2.jpg",
+    desc: "เกม FPS แข่งขันระดับอีสปอร์ต เน้นฝีมือและแทคติก",
+    steam: "https://store.steampowered.com/app/730/CounterStrike_2/"
+  },
+  {
+    id: 4,
+    title: "League of Legends",
+    genre: "MOBA",
+    platform: "PC",
+    rating: 4.7,
+    image: "images/lol.jpg",
+    desc: "MOBA 5v5 ยอดนิยม เล่นเป็นทีมและวางแผนกลยุทธ์",
+    riot: "https://www.leagueoflegends.com/"
+  },
+  {
+    id: 5,
+    title: "Dota 2",
+    genre: "MOBA",
+    platform: "PC",
+    rating: 5.0,
+    image: "images/dota2.jpg",
+    desc: "MOBA สายฮาร์ดคอร์ ต้องใช้ความเข้าใจเกมสูง",
+    steam: "https://store.steampowered.com/app/570/Dota_2/"
+  },
+  {
+    id: 6,
+    title: "Rust",
+    genre: "Survival",
+    platform: "PC",
+    rating: 4.6,
+    image: "images/rust.jpg",
+    desc: "เกมเอาชีวิตรอด สร้างฐาน ต่อสู้กับผู้เล่นอื่น",
+    steam: "https://store.steampowered.com/app/252490/Rust/"
+  },
+  {
+    id: 7,
+    title: "Delta Force",
+    genre: "FPS",
+    platform: "PC",
+    rating: 4.8,
+    image: "images/deltaforce.jpg",
+    desc: "FPS แนวทหารสมจริง เน้นภารกิจและการทำงานเป็นทีม",
+    steam: "https://store.steampowered.com/app/2507950/Delta_Force/",
+    garena: "https://deltaforce.garena.com/th/?redirect=0"
+  },
+  {
+    id: 8,
+    title: "Apex Legends",
+    genre: "FPS",
+    platform: "PC",
+    rating: 4.6,
+    image: "images/apex.jpg",
+    desc: "Battle Royale ความเร็วสูง มีสกิลตัวละครเฉพาะ",
+    steam: "https://store.steampowered.com/app/1172470/Apex_Legends/?l=thai",
+    ea: "https://www.ea.com/games/apex-legends/apex-legends"
+  },
+  {
+    id: 9,
+    title: "EA SPORTS FC™ 26",
+    genre: "Sports",
+    platform: "PC",
+    rating: 2.9,
+    image: "images/fc26.jpg",
+    desc: "เกมฟุตบอลยอดนิยม เล่นได้ทั้งโหมดเดี่ยวและออนไลน์",
+    steam: "https://store.steampowered.com/app/3405690/EA_SPORTS_FC_26/",
+    ea: "https://www.ea.com/th/games/ea-sports-fc/fc-26"
+  },
+  {
+    id: 10,
+    title: "NARAKA: BLADEPOINT",
+    genre: "Action",
+    platform: "PC",
+    rating: 4.2,
+    image: "images/naraka.jpg",
+    desc: "เกมแอคชันต่อสู้ระยะประชิด สไตล์ Battle Royale",
+    steam: "https://store.steampowered.com/app/1203220/NARAKA_BLADEPOINT/",
+    epic: "https://store.epicgames.com/en-US/p/naraka-bladepoint",
+    xbox: "https://www.xbox.com/th-TH/games/store/naraka-bladepoint/9P8SQQJ5T94B"
+  },
+  {
+    id: 11,
+    title: "Battlefield™ 6",
+    genre: "FPS",
+    platform: "PC",
+    rating: 4.3,
+    image: "images/battlefield6.jpg",
+    desc: "FPS สงครามขนาดใหญ่ ยานพาหนะและการรบสมจริง",
+    steam: "https://store.steampowered.com/app/2807960/Battlefield_6/",
+    epic: "https://store.epicgames.com/th/p/battlefield-6",
+    ea: "https://www.ea.com/th/games/battlefield/battlefield-6"
+  },
+  {
+    id: 12,
+    title: "ELDEN RING",
+    genre: "RPG",
+    platform: "PC",
+    rating: 4.8,
+    image: "images/eldenring.jpg",
+    desc: "Action RPG โลกเปิด สายโหด เนื้อเรื่องลึก",
+    steam: "https://store.steampowered.com/app/1245620/ELDEN_RING/"
+  },
+  {
+    id: 13,
+    title: "Stardew Valley",
+    genre: "SIM",
+    platform: "PC",
+    rating: 4.7,
+    image: "images/stardew.jpg",
+    desc: "เกมทำฟาร์ม ใช้ชีวิตสบาย ๆ ผ่อนคลาย",
+    steam: "https://store.steampowered.com/app/413150/Stardew_Valley/"
+  },
+  {
+    id: 14,
+    title: "Minecraft",
+    genre: "Sandbox",
+    platform: "PC",
+    rating: 4.9,
+    image: "images/minecraft.jpg",
+    desc: "เกมสร้างโลกอิสระ เล่นได้ไม่รู้จบ",
+    minecraft: "https://www.minecraft.net/en-us"
+  },
+  {
+    id: 15,
+    title: "Dead by Daylight",
+    genre: "Survival",
+    platform: "PC",
+    rating: 4.1,
+    image: "images/dbd.jpg",
+    desc: "เกมสยองขวัญ 4v1 หนีฆาตกร",
+    steam: "https://store.steampowered.com/app/381210/Dead_by_Daylight/",
+    epic: "https://store.epicgames.com/en-US/p/dead-by-daylight"
+  },
+  {
+    id: 16,
+    title: "Red Dead Redemption 2",
+    genre: "RPG",
+    platform: "PC",
+    rating: 4.8,
+    image: "images/rdr2.jpg",
+    desc: "เกม Open World ตะวันตก เนื้อเรื่องระดับตำนาน",
+    steam: "https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/",
+    epic: "https://store.epicgames.com/th/p/red-dead-redemption-2",
+    rockstar: "https://www.rockstargames.com/reddeadredemption2"
+  },
+  {
+    id: 17,
+    title: "Arena Breakout: Infinite",
+    genre: "FPS",
+    platform: "PC",
+    rating: 4.0,
+    image: "images/arena.jpg",
+    desc: "FPS แนว Extraction ยิงสมจริง เน้นการเอาตัวรอด",
+    steam: "https://store.steampowered.com/app/2073620/Arena_Breakout_Infinite/",
+    epic: "https://store.epicgames.com/en-US/p/arena-breakout-infinite-cc318b/"
+  },
+  {
+    id: 18,
+    title: "ROV",
+    genre: "MOBA",
+    platform: "Mobile",
+    rating: 4.4,
+    image: "images/rov.jpg",
+    desc: "MOBA บนมือถือ เล่นง่าย แข่งขันเร็ว",
+    playstore: "https://play.google.com/store/apps/details?id=com.garena.game.kgth&hl=th&pli=1",
+    applestore: "https://apps.apple.com/th/app/garena-rov-light-vs-shadow/id1150337432?l=th"
+  },
+  {
+    id: 19,
+    title: "Mobile Legends: Bang Bang",
+    genre: "MOBA",
+    platform: "Mobile",
+    rating: 4.5,
+    image: "images/mlbb.jpg",
+    desc: "MOBA มือถือยอดนิยม เล่นไว เข้าถึงง่าย",
+    playstore: "https://play.google.com/store/apps/details?id=com.mobile.legends&hl=th",
+    applestore: "https://apps.apple.com/th/app/mobile-legends-bang-bang/id1160056295"
+  },
+  {
+    id: 20,
+    title: "Call of Duty",
+    genre: "FPS",
+    platform: "PC",
+    rating: 4.3,
+    image: "images/cod.jpg",
+    desc: "FPS ระดับโลก โหมด Multiplayer และ Zombie",
+    steam: "https://store.steampowered.com/app/1938090/Call_of_Duty/?l=thai"
+  },
+];

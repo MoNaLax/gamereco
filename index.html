@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>GameReco | แนะนำเกมน่าเล่น</title>
+</head>
+<body>
+
+    <header class="nav">
+    <div class="nav-inner container">
+        <a class="logo" href="index.html">GameReco</a>
+
+        <nav class="nav-links">
+        <a class="active" href="index.html">Home</a>
+        <a href="games.html">All Games</a>
+        </nav>
+
+        <a class="nav-cta" href="games.html">Explore</a>
+    </div>
+    </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>เว็บแนะนำเกมน่าเล่น</h1>
+        <p>ค้นหาเกมตามแนวที่ชอบ ดูรายละเอียด และเลือกเกมที่เหมาะกับสไตล์การเล่นของคุณ</p>
+        <div class="hero-actions">
+          <a class="btn" href="games.html">ดูเกมทั้งหมด</a>
+          <a class="btn ghost" href="games.html#filter">เลือกตามแนวเกม</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="tip-title">Tip</p>
+        <p class="tip-text">ลองใช้ Search + Filter ในหน้า All Games เพื่อหาเกมที่ตรงใจเร็วขึ้น</p>
+      </div>
+      <div class="hero-mini">
+        <div class="mini-card">
+        <p class="mini-title">เกมทั้งหมด</p>
+        <p class="mini-value" id="totalGames">0</p>
+     </div>
+      <div class="mini-card">
+        <p class="mini-title">แนวเกม</p>
+        <p class="mini-value" id="totalGenres">0</p>
+       </div>
+  </div>
+    </section>
+
+    <!-- TOP PICKS -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Top Picks</h2>
+        <a class="link" href="games.html">ดูทั้งหมด →</a>
+      </div>
+      <div id="topGrid" class="grid"></div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="filter">
+      <h2>เลือกตามแนวเกม</h2>
+      <div class="chips">
+        <a class="chip" href="games.html?genre=FPS">FPS</a>
+        <a class="chip" href="games.html?genre=RPG">RPG</a>
+        <a class="chip" href="games.html?genre=MOBA">MOBA</a>
+        <a class="chip" href="games.html?genre=SIM">SIM</a>
+        <a class="chip" href="games.html?genre=Survival">Survival</a>
+        <a class="chip" href="games.html?genre=Action">Action</a>
+        <a class="chip" href="games.html?genre=Sandbox">Sandbox</a>
+        <a class="chip" href="games.html?genre=Sports">Sports</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>GameReco © 2026 | โปรเจกต์วิชา Web Programming</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const topTitles = [
+      "PUBG: BATTLEGROUNDS",
+      "Valorant",
+      "League of Legends",
+      "ELDEN RING",
+      "Minecraft",
+      "EA SPORTS FC™ 26"
+    ];
+
+    // ใช้ map เพื่อเรียงลำดับตาม topTitles และ filter(Boolean) เพื่อตัดตัวที่หาไม่เจอออก
+    const topList = topTitles.map(title => games.find(g => g.title === title)).filter(Boolean);
+
+    const topGrid = document.getElementById("topGrid");
+    topGrid.innerHTML = topList.map(g => `
+      <a class="card" href="detail.html?id=${g.id}">
+        <img src="${g.image}" alt="${g.title}">
+        <div class="card-body">
+          <h3>${g.title}</h3>
+          <p class="meta">${g.genre} • ${g.platform}</p>
+          <p class="rating">⭐ ${g.rating}</p>
+        </div>
+      </a>
+    `).join("");
+
+    document.getElementById("totalGames").textContent = games.length;
+    document.getElementById("totalGenres").textContent = new Set(games.map(g=>g.genre)).size;
+
+  </script>
+
+</body>
+</html>
